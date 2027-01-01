@@ -61,8 +61,9 @@ jobs:
 
       - name: Replace engine with rustdesk custom flutter engine
         run: |
-          flutter precache --windows
           $flutterRoot = "${{ steps.flutter.outputs['CACHE-PATH'] }}"
+          $env:PATH = "$flutterRoot\bin;$env:PATH"
+          flutter precache --windows
           Write-Host "Flutter root: $flutterRoot"
           $engineDir = "$flutterRoot/bin/cache/artifacts/engine/windows-x64-release"
           if (-not (Test-Path $engineDir)) { throw "engine dir not found: $engineDir" }
