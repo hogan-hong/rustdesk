@@ -51,6 +51,16 @@ jobs:
         with:
           version: ${{ env.LLVM_VERSION }}
 
+      - name: Provide unzip shim (runner image has no unzip)
+        shell: bash
+        run: |
+          if ! command -v unzip >/dev/null 2>&1; then
+            mkdir -p /c/unzip-shim
+            cp scripts/ci/unzip-shim /c/unzip-shim/unzip
+            chmod +x /c/unzip-shim/unzip
+            echo "C:\\unzip-shim" >> "$GITHUB_PATH"
+          fi
+
       - name: Install flutter
         id: flutter
         uses: subosito/flutter-action@2783a3f08e1baf891508463f8c6653c258246225

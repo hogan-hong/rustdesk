@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+dest=""
+archive=""
+while [ $# -gt 0 ]; do
+  case "$1" in
+    -d) dest="$2"; shift 2 ;;
+    -l|-q|-o|-t) shift ;;
+    -*) shift ;;
+    *) archive="$1"; shift ;;
+  esac
+done
+if [ -z "$archive" ]; then echo "unzip-shim: no archive given" >&2; exit 1; fi
+if [ -z "$dest" ]; then dest="$(dirname "$archive")"; fi
+mkdir -p "$dest"
+if command -v cygpath >/dev/null 2>&1; then
+  dest=$(cygpath -w "$dest"); archive=$(cygpath -w "$archive")
+fi
+powershell -NoProfile -ExecutionPolicy Bypass -Command "Expand-Archive -LiteralPath '$archive' -DestinationPath '$dest' -Force"
